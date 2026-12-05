@@ -252,6 +252,14 @@ section { padding: 90px 24px; }
 .time-slot { padding: 8px 14px; border-radius: var(--radius-pill); border: 1px solid var(--gold-line); background: white; color: var(--text-mid); font-size: 0.8rem; font-weight: 500; cursor: pointer; font-family: 'Montserrat', sans-serif; }
 .time-slot:hover { border-color: var(--gold); color: var(--gold-dark); }
 .time-slot.selected { background: var(--gold-grad); color: white; border-color: transparent; }
+.time-slot.booked, .time-slot.booked:hover { background: #f4f0ea; color: #bdb3a4; border-color: #ece5d9; text-decoration: line-through; cursor: not-allowed; }
+.slots-msg { font-size: 0.82rem; color: var(--text-light); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.msg-success { display: none; text-align: center; padding: 10px 0; }
+.msg-success.show { display: block; }
+.msg-success .big { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--gold-dark); line-height: 1.1; }
+.msg-success p { color: var(--text-mid); font-size: 0.86rem; margin-top: 8px; }
+.contact-card .btn-gold { width: 100%; justify-content: center; }
 
 .form-card { padding: 32px; }
 .form-card h3 { font-size: 1.7rem; color: var(--ink); }
@@ -559,7 +567,8 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
                         <div class="form-row"><label for="bkName">Name *</label><input type="text" id="bkName" placeholder="Your name"></div>
                         <div class="form-row"><label for="bkPhone">Phone *</label><input type="tel" id="bkPhone" placeholder="(250) 555-0000"></div>
                     </div>
-                    <div class="form-row"><label for="bkEmail">Email</label><input type="email" id="bkEmail" placeholder="you@example.com"></div>
+                    <div class="form-row"><label for="bkEmail">Email (for confirmation &amp; reminder)</label><input type="email" id="bkEmail" placeholder="you@example.com"></div>
+                    <div class="hp-field" aria-hidden="true"><label for="bkWebsite">Leave empty</label><input type="text" id="bkWebsite" tabindex="-1" autocomplete="off"></div>
                     <div class="form-row">
                         <label for="bkService">Service *</label>
                         <select id="bkService">
@@ -597,7 +606,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
                     </div>
                     <div class="form-row"><label for="bkNotes">Notes</label><textarea id="bkNotes" placeholder="Add-ons (French, ombré…), number of people, special requests…"></textarea></div>
                     <button class="btn-gold" id="bkSubmit" onclick="submitBooking()">Request Appointment</button>
-                    <p class="form-note">Your request goes to raynailsalon.duncan@gmail.com. Your appointment is confirmed once we reply.</p>
+                    <p class="form-note">Your request goes to raynailsalon.duncan@gmail.com. Add your email to get a confirmation and a reminder 1 hour before.</p>
                 </div>
 
                 <div class="booking-success" id="bookingSuccess">
@@ -670,6 +679,24 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
                 <div style="text-align:center;margin-top:18px;">
                     <a href="https://www.google.com/maps/dir/?api=1&destination=225+Canada+Avenue+Duncan+BC+V9L+1T6" target="_blank" rel="noopener" class="btn-gold">Get Directions</a>
                 </div>
+                <div class="contact-card" id="message" style="margin-top:24px;">
+                    <h3>Send Us a Message</h3>
+                    <div id="msgForm">
+                        <div class="form-2col">
+                            <div class="form-row"><label for="msgName">Name *</label><input type="text" id="msgName" placeholder="Your name"></div>
+                            <div class="form-row"><label for="msgPhone">Phone</label><input type="tel" id="msgPhone" placeholder="(250) 555-0000"></div>
+                        </div>
+                        <div class="form-row"><label for="msgEmail">Email *</label><input type="email" id="msgEmail" placeholder="you@example.com"></div>
+                        <div class="form-row"><label for="msgSubject">Subject</label><input type="text" id="msgSubject" placeholder="Question about services, group booking…"></div>
+                        <div class="form-row"><label for="msgText">Message *</label><textarea id="msgText" placeholder="Write your message here…"></textarea></div>
+                        <div class="hp-field" aria-hidden="true"><label for="msgWebsite">Leave empty</label><input type="text" id="msgWebsite" tabindex="-1" autocomplete="off"></div>
+                        <button class="btn-gold" id="msgSubmit" onclick="submitMessage()">Send Message</button>
+                    </div>
+                    <div class="msg-success" id="msgSuccess">
+                        <div class="big">Message sent!</div>
+                        <p>Thank you — we'll reply to your email soon. A copy has been sent to your inbox.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -691,6 +718,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
                     <li><a href="#booking">Book Online</a></li>
                     <li><a href="#gallery">Gallery</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a href="#message">Send a Message</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -723,12 +751,12 @@ const SALON = {
     phone: '250-880-6979',
     address: 'Suite A, 225 Canada Avenue, Duncan, BC V9L 1T6',
     closedDays: [0],           // 0 = Sunday, 1 = Monday ... 6 = Saturday
-    openHour: 10, closeHour: 18 // last slot starts 1 hour before closing
+    openHour: 10, closeHour: 18, // last slot starts 1 hour before closing
+    /* Google Apps Script web app URL (see apps-script/Code.gs). It shows booked times,
+       adds bookings to Google Calendar and sends the emails. If left empty, the
+       customer's own email app opens with the request filled in instead. */
+    scriptUrl: 'https://script.google.com/macros/s/AKfycbzQ46gMdNOB6VDu399_jPhbi6kO1ZtzULxtqxEO7kkdjh2GxbjxerybtsUiLeIlxA3Z/exec'
 };
-/* Optional: free key from https://web3forms.com (sign up with the salon email).
-   With a key, booking requests are emailed automatically.
-   Without a key, the customer's own email app opens with the request filled in. */
-const W3F_KEY = '';
 /* ─────────────────────────────────────────────────────── */
 
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -832,14 +860,47 @@ function renderCal() {
     document.getElementById('timeSection').style.display = showTimes ? 'block' : 'none';
     if (showTimes) renderTimes();
 }
-function selectDay(d) { selectedDate = new Date(calYear, calMonth, d); selectedTime = null; renderCal(); updateSummary(); }
+function selectDay(d) { selectedDate = new Date(calYear, calMonth, d); selectedTime = null; loadAvailability(dateKey(selectedDate)); renderCal(); updateSummary(); }
+
+/* Booked times from Google Calendar (via the Apps Script) */
+const availability = {};   // dateKey → { busy: [{start,end,allDay}], maxPerSlot, apptMinutes, slotMinutes } | 'loading' | 'error'
+function dateKey(d) { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
+function loadAvailability(key, force) {
+    if (!SALON.scriptUrl || (!force && availability[key] && availability[key] !== 'error')) return Promise.resolve();
+    availability[key] = 'loading';
+    return fetch(`${SALON.scriptUrl}?action=availability&date=${key}`)
+        .then(r => r.json())
+        .then(data => { availability[key] = data.ok ? data : 'error'; })
+        .catch(() => { availability[key] = 'error'; })
+        .then(() => { if (selectedDate && dateKey(selectedDate) === key) renderTimes(); });
+}
+function isSlotFull(t, a) {
+    if (!a || typeof a !== 'object') return false;
+    if (a.busy.some(r => r.allDay)) return true;
+    const start = toMinutes(t);
+    for (let m = start; m < start + a.apptMinutes; m += a.slotMinutes) {
+        if (a.busy.filter(r => m < r.end && m + a.slotMinutes > r.start).length >= a.maxPerSlot) return true;
+    }
+    return false;
+}
 function renderTimes() {
     const now = new Date();
     const isToday = selectedDate.toDateString() === now.toDateString();
-    document.getElementById('timeSlots').innerHTML = TIMES.map(t => {
+    const a = availability[dateKey(selectedDate)];
+    const box = document.getElementById('timeSlots');
+    if (a === 'loading') { box.innerHTML = '<span class="slots-msg">⏳ Checking availability…</span>'; return; }
+    if (a && a.busy && a.busy.some(r => r.allDay)) { box.innerHTML = '<span class="slots-msg">Sorry, we are fully booked or closed this day — please pick another day.</span>'; return; }
+    if (selectedTime && isSlotFull(selectedTime, a)) { selectedTime = null; updateSummary(); }
+    box.innerHTML = TIMES.map(t => {
         if (isToday && toMinutes(t) <= now.getHours() * 60 + now.getMinutes() + 30) return '';
+        if (isSlotFull(t, a)) return `<button class="time-slot booked" disabled title="Already booked">${t}</button>`;
         return `<button class="time-slot${t === selectedTime ? ' selected' : ''}" onclick="selectTime('${t}')">${t}</button>`;
-    }).join('') || '<span style="font-size:0.82rem;color:var(--text-light);">No more times today — please pick another day.</span>';
+    }).join('') || '<span class="slots-msg">No more times today — please pick another day.</span>';
+}
+/* POST as text/plain so the browser sends it straight to Apps Script (no CORS pre-check) */
+function callScript(payload) {
+    return fetch(SALON.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(r => r.json());
 }
 function selectTime(t) { selectedTime = t; renderTimes(); updateSummary(); }
 function toMinutes(t) {
@@ -862,6 +923,7 @@ async function submitBooking() {
     if (!name)    return alert('Please enter your name.');
     if (!phone)   return alert('Please enter your phone number so we can confirm.');
     if (!service) return alert('Please choose a service.');
+    if (email && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return alert('Please check your email address.');
 
     const when = `${dateLabel()} at ${selectedTime}`;
     const body =
@@ -871,19 +933,27 @@ async function submitBooking() {
     const subject = `Appointment request – ${service.split('–')[0].trim()} – ${when}`;
     const btn = document.getElementById('bkSubmit');
 
-    if (W3F_KEY) {
+    if (SALON.scriptUrl) {
         btn.disabled = true; btn.textContent = 'Sending…';
+        const key = dateKey(selectedDate);
         try {
-            const res = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: JSON.stringify({ access_key: W3F_KEY, subject, from_name: SALON.name + ' Website', email: email || undefined, replyto: email || undefined, message: body, botcheck: '' })
-            });
-            const data = await res.json();
-            if (!data.success) throw new Error(data.message);
-            showSuccess(`Your request for <strong>${escapeHtml(service.split('–')[0].trim())}</strong> on <strong>${when}</strong> has been sent. We'll call or text <strong>${escapeHtml(phone)}</strong> to confirm.`);
+            const data = await callScript({ action: 'book', name, phone, email, service, notes,
+                date: key, time: selectedTime, website: v('bkWebsite') });
+            if (!data.ok) {
+                alert(data.error || 'Sorry, something went wrong. Please call or text us at ' + SALON.phone + '.');
+                if (data.code === 'taken') { selectedTime = null; updateSummary(); await loadAvailability(key, true); }
+                btn.disabled = false; btn.textContent = 'Request Appointment';
+                return;
+            }
+            showSuccess(`Your request for <strong>${escapeHtml(service.split('–')[0].trim())}</strong> on <strong>${when}</strong> has been received. `
+                + (email ? `A confirmation has been sent to <strong>${escapeHtml(email)}</strong>, and you'll get a reminder 1 hour before. `
+                         : '')
+                + `We'll call or text <strong>${escapeHtml(phone)}</strong> if we need to change anything.`);
+            delete availability[key];
         } catch (err) {
             alert('Sorry, something went wrong. Please call or text us at ' + SALON.phone + '.');
+            btn.disabled = false; btn.textContent = 'Request Appointment';
+            return;
         }
         btn.disabled = false; btn.textContent = 'Request Appointment';
     } else {
@@ -912,6 +982,34 @@ function resetBooking() {
     document.getElementById('bookingForm').style.display = 'block';
     document.getElementById('bookingSuccess').classList.remove('show');
     updateSummary(); renderCal();
+}
+/* Send a Message form */
+async function submitMessage() {
+    const v = id => document.getElementById(id).value.trim();
+    const name = v('msgName'), phone = v('msgPhone'), email = v('msgEmail'), subject = v('msgSubject'), message = v('msgText');
+    if (!name)    return alert('Please enter your name.');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return alert('Please enter a valid email so we can reply.');
+    if (!message) return alert('Please write a message.');
+
+    if (!SALON.scriptUrl) {
+        const body = `${message}\n\n— ${name}${phone ? '\n' + phone : ''}`;
+        window.location.href = `mailto:${SALON.email}?subject=${encodeURIComponent(subject || 'Message from website')}&body=${encodeURIComponent(body)}`;
+        return;
+    }
+    const btn = document.getElementById('msgSubmit');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+        const data = await callScript({ action: 'contact', name, phone, email, subject, message, website: v('msgWebsite') });
+        if (!data.ok) {
+            alert(data.error || ('Sorry, something went wrong. Please email us at ' + SALON.email));
+        } else {
+            document.getElementById('msgForm').style.display = 'none';
+            document.getElementById('msgSuccess').classList.add('show');
+        }
+    } catch (err) {
+        alert('Sorry, something went wrong. Please email us at ' + SALON.email + ' or call/text ' + SALON.phone + '.');
+    }
+    btn.disabled = false; btn.textContent = 'Send Message';
 }
 function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 
