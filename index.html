@@ -284,6 +284,40 @@ section { padding: 90px 24px; }
 .btn-light { display: inline-flex; gap: 8px; align-items: center; background: var(--gold-pale); color: var(--gold-dark); padding: 11px 22px; border-radius: var(--radius-pill); border: 1px solid var(--gold-line); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.8rem; cursor: pointer; text-decoration: none; margin: 4px; }
 .btn-light:hover { background: var(--gold-line); }
 
+/* ═══════ GIFT CARDS ═══════ */
+#giftcards { background: linear-gradient(180deg, var(--white) 0%, var(--gold-pale) 100%); }
+.gift-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.gift-card-preview {
+    position: relative; aspect-ratio: 1.6; max-width: 460px; margin: 0 auto 30px; padding: 26px 30px;
+    background: var(--gold-grad); color: white; border-radius: var(--radius-xl);
+    box-shadow: 0 18px 40px rgba(142,102,35,0.32); text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    display: flex; flex-direction: column;
+}
+.gift-card-preview::after { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,0.45); border-radius: 16px; pointer-events: none; }
+.gcp-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; }
+.gcp-top img { height: 46px; width: 46px; border-radius: 50%; background: var(--ivory); padding: 2px; }
+.gcp-name { font-family: 'Great Vibes', cursive; font-size: 2rem; line-height: 1.1; margin-top: 4px; }
+.gcp-amount { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; line-height: 1; margin: auto 0 10px; }
+.gcp-row { font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gift-steps { list-style: none; counter-reset: gs; max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.gift-steps li { counter-increment: gs; position: relative; padding: 14px 16px 14px 58px; background: white; border: 1px solid var(--gold-line); border-radius: var(--radius-md); font-size: 0.86rem; color: var(--text-mid); }
+.gift-steps li::before { content: counter(gs); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold-grad); color: white; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+.gift-steps strong { color: var(--ink); }
+.nowrap { white-space: nowrap; }
+.gift-amounts { display: flex; flex-wrap: wrap; gap: 8px; }
+.gift-amt { padding: 9px 18px; border-radius: var(--radius-pill); border: 1px solid var(--gold-line); background: white; color: var(--text-mid); font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+.gift-amt:hover { border-color: var(--gold); color: var(--gold-dark); }
+.gift-amt.selected { background: var(--gold-grad); color: white; border-color: transparent; }
+.form-row input.gift-custom { display: none; margin-top: 10px; }
+.form-row input.gift-custom.show { display: block; }
+.gift-sub { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin: 22px 0 12px; padding-top: 16px; border-top: 1px solid var(--gold-line); font-weight: 700; }
+.etransfer-box { background: var(--gold-pale); border: 1px solid var(--gold-line); border-radius: var(--radius-md); padding: 14px 18px; margin: 0 0 18px; text-align: left; }
+.et-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--gold-line); font-size: 0.88rem; }
+.et-row:last-child { border-bottom: none; }
+.et-row span { width: 78px; flex-shrink: 0; color: var(--text-light); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+.et-row strong { color: var(--ink); word-break: break-all; flex: 1; }
+.et-copy { flex-shrink: 0; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid var(--gold-light); background: white; color: var(--gold-dark); font-size: 0.7rem; font-weight: 600; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+
 /* ═══════ GALLERY ═══════ */
 #gallery { background: var(--white); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
@@ -346,7 +380,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
 @media (max-width: 900px) {
     .hero-content { grid-template-columns: 1fr; gap: 36px; padding: 70px 24px; }
     .hero-card { display: none; }
-    .intro-inner, .booking-layout, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+    .intro-inner, .booking-layout, .contact-grid, .gift-layout { grid-template-columns: 1fr; gap: 30px; }
     .salon-img-wrap::before { display: none; }
     .salon-carousel { height: 320px; }
     .footer-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -380,6 +414,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
             <li><a href="#about">About</a></li>
             <li><a href="#services">Menu</a></li>
             <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#giftcards">Gift Cards</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="#booking" class="nav-book-btn">Book Now</a></li>
         </ul>
@@ -411,7 +446,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
                 <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
                     <div><a href="https://www.google.com/maps/search/?api=1&query=225+Canada+Avenue+Duncan+BC+V9L+1T6" target="_blank" rel="noopener">Suite A, 225 Canada Avenue<br>Duncan, BC V9L 1T6</a></div></li>
                 <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></div>
-                    <div><a href="tel:+12508806979">250-880-6979</a></div></li>
+                    <div><a href="tel:+12368009789">(236) 800-9789</a></div></li>
                 <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg></div>
                     <div>Mon – Sat: 10:00 am – 6:00 pm<br>Sunday: Closed</div></li>
                 <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
@@ -536,7 +571,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
             <span class="section-tag">Appointments</span>
             <h2>Book Your Visit</h2>
             <div class="ornament"><span>✦</span></div>
-            <p>Choose a day and time, tell us what you'd like, and we'll confirm your appointment. Prefer to talk? Call or text <a href="tel:+12508806979" style="color:var(--gold-dark);font-weight:600;">250-880-6979</a>.</p>
+            <p>Choose a day and time, tell us what you'd like, and we'll confirm your appointment. Prefer to talk? Call or text <a href="tel:+12368009789" style="color:var(--gold-dark);font-weight:600;">(236) 800-9789</a>.</p>
         </div>
 
         <div class="booking-layout">
@@ -620,6 +655,81 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
     </div>
 </section>
 
+<!-- ═══════ GIFT CARDS ═══════ -->
+<section id="giftcards">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Give Something Beautiful</span>
+            <h2>Gift Cards</h2>
+            <div class="ornament"><span>✦</span></div>
+            <p>Buy a Ray Nails Salon gift card online. Pay by Interac e-Transfer and we'll email the gift card, with your personal note, straight to your recipient.</p>
+        </div>
+
+        <div class="gift-layout">
+            <div class="gift-side">
+                <div class="gift-card-preview" aria-hidden="true">
+                    <div class="gcp-top"><span>Gift Card</span><img src="images/logo.png" alt=""></div>
+                    <div class="gcp-name">Ray Nails Salon</div>
+                    <div class="gcp-amount" id="gcpAmount">$50</div>
+                    <div class="gcp-row">To: <strong id="gcpTo">Someone special</strong></div>
+                    <div class="gcp-row">From: <strong id="gcpFrom">You</strong></div>
+                </div>
+                <ol class="gift-steps">
+                    <li><strong>Choose an amount</strong> and fill in your details, the recipient's name and email, and a note for them.</li>
+                    <li><strong>Send an Interac e-Transfer</strong> to <span class="nowrap">raynailsalon.duncan@gmail.com</span> with your order number in the message.</li>
+                    <li><strong>We email the gift card</strong> to your recipient as soon as your payment arrives, and send you a purchase &amp; delivery receipt.</li>
+                </ol>
+            </div>
+
+            <div class="form-card">
+                <div id="giftForm">
+                    <h3>Buy a Gift Card</h3>
+                    <p class="sub">Good for any service. Gift cards never expire.</p>
+                    <div class="form-row">
+                        <label>Amount *</label>
+                        <div class="gift-amounts" id="gcAmounts">
+                            <button type="button" class="gift-amt" data-amt="25">$25</button>
+                            <button type="button" class="gift-amt selected" data-amt="50">$50</button>
+                            <button type="button" class="gift-amt" data-amt="75">$75</button>
+                            <button type="button" class="gift-amt" data-amt="100">$100</button>
+                            <button type="button" class="gift-amt" data-amt="150">$150</button>
+                            <button type="button" class="gift-amt" data-amt="other">Other</button>
+                        </div>
+                        <input type="number" id="gcCustom" class="gift-custom" placeholder="Amount in dollars ($20 – $500)" min="20" max="500" step="1" aria-label="Other amount">
+                    </div>
+                    <h4 class="gift-sub">From (you)</h4>
+                    <div class="form-2col">
+                        <div class="form-row"><label for="gcBuyerName">Your name *</label><input type="text" id="gcBuyerName" placeholder="Your name"></div>
+                        <div class="form-row"><label for="gcBuyerEmail">Your email *</label><input type="email" id="gcBuyerEmail" placeholder="you@example.com"></div>
+                    </div>
+                    <div class="form-row"><label for="gcBuyerPhone">Your phone</label><input type="tel" id="gcBuyerPhone" placeholder="(250) 555-0000"></div>
+                    <h4 class="gift-sub">To (recipient)</h4>
+                    <div class="form-2col">
+                        <div class="form-row"><label for="gcToName">Recipient name *</label><input type="text" id="gcToName" placeholder="Their name"></div>
+                        <div class="form-row"><label for="gcToEmail">Recipient email *</label><input type="email" id="gcToEmail" placeholder="them@example.com"></div>
+                    </div>
+                    <div class="form-row"><label for="gcMessage">Note for the recipient</label><textarea id="gcMessage" maxlength="500" placeholder="Happy birthday! Treat yourself to something beautiful…"></textarea></div>
+                    <div class="hp-field" aria-hidden="true"><label for="gcWebsite">Leave empty</label><input type="text" id="gcWebsite" tabindex="-1" autocomplete="off"></div>
+                    <button class="btn-gold" id="gcSubmit" onclick="submitGift()">Continue to Payment</button>
+                    <p class="form-note">Next you'll see how to pay by Interac e-Transfer. We'll email you the payment details too.</p>
+                </div>
+
+                <div class="booking-success" id="giftSuccess">
+                    <div class="big">Almost done!</div>
+                    <p>Your order <strong id="gsOrder"></strong> has been received. To complete your purchase, send an <strong>Interac e-Transfer</strong>:</p>
+                    <div class="etransfer-box">
+                        <div class="et-row"><span>Amount</span><strong id="gsAmount"></strong></div>
+                        <div class="et-row"><span>Send to</span><strong id="gsEmail">raynailsalon.duncan@gmail.com</strong><button type="button" class="et-copy" onclick="copyText('gsEmail', this)">Copy</button></div>
+                        <div class="et-row"><span>Message</span><strong id="gsOrder2"></strong><button type="button" class="et-copy" onclick="copyText('gsOrder2', this)">Copy</button></div>
+                    </div>
+                    <p id="gsNote"></p>
+                    <button class="btn-light" onclick="resetGift()">Buy another gift card</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ═══════ GALLERY ═══════ -->
 <section id="gallery">
     <div class="container">
@@ -655,7 +765,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
                     <div class="info-row"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
                         <div class="info-text"><strong>Address</strong><span>Suite A, 225 Canada Avenue, Duncan, BC V9L 1T6</span></div></div>
                     <div class="info-row"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></div>
-                        <div class="info-text"><strong>Phone / Text</strong><a href="tel:+12508806979">250-880-6979</a></div></div>
+                        <div class="info-text"><strong>Phone / Text</strong><a href="tel:+12368009789">(236) 800-9789</a></div></div>
                     <div class="info-row"><div class="info-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
                         <div class="info-text"><strong>Email</strong><a href="mailto:raynailsalon.duncan@gmail.com">raynailsalon.duncan@gmail.com</a></div></div>
                 </div>
@@ -716,6 +826,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
                     <li><a href="#about">About</a></li>
                     <li><a href="#services">Menu &amp; Prices</a></li>
                     <li><a href="#booking">Book Online</a></li>
+                    <li><a href="#giftcards">Gift Cards</a></li>
                     <li><a href="#gallery">Gallery</a></li>
                     <li><a href="#contact">Contact</a></li>
                     <li><a href="#message">Send a Message</a></li>
@@ -733,14 +844,14 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
             </div>
         </div>
         <div class="footer-bottom">
-            © <span id="yr"></span> Ray Nails Salon · Suite A, 225 Canada Avenue, Duncan, BC V9L 1T6 · 250-880-6979
+            © <span id="yr"></span> Ray Nails Salon · Suite A, 225 Canada Avenue, Duncan, BC V9L 1T6 · (236) 800-9789
         </div>
     </div>
 </footer>
 
 <div class="floating-btns">
     <a href="#booking" class="fl-btn fl-book"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 00-2 2v16a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm0 18H5V8h14v13z"/></svg><span>Book Now</span></a>
-    <a href="tel:+12508806979" class="fl-btn fl-call"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>250-880-6979</span></a>
+    <a href="tel:+12368009789" class="fl-btn fl-call"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg><span>(236) 800-9789</span></a>
 </div>
 
 <script>
@@ -748,7 +859,7 @@ footer { background: var(--ink); color: rgba(255,255,255,0.65); padding: 60px 24
 const SALON = {
     name:  'Ray Nails Salon',
     email: 'raynailsalon.duncan@gmail.com',
-    phone: '250-880-6979',
+    phone: '(236) 800-9789',
     address: 'Suite A, 225 Canada Avenue, Duncan, BC V9L 1T6',
     closedDays: [0],           // 0 = Sunday, 1 = Monday ... 6 = Saturday
     openHour: 10, closeHour: 18, // last slot starts 1 hour before closing
@@ -1012,6 +1123,85 @@ async function submitMessage() {
     btn.disabled = false; btn.textContent = 'Send Message';
 }
 function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+/* Gift cards (min/max must match giftMin/giftMax in Code.gs) */
+const GIFT_MIN = 20, GIFT_MAX = 500;
+let giftChoice = '50';
+function giftAmount() {
+    return giftChoice === 'other' ? Number(document.getElementById('gcCustom').value) : Number(giftChoice);
+}
+function updateGiftPreview() {
+    const a = giftAmount(), v = id => document.getElementById(id).value.trim();
+    document.getElementById('gcpAmount').textContent = a > 0 ? '$' + a : '$—';
+    document.getElementById('gcpTo').textContent = v('gcToName') || 'Someone special';
+    document.getElementById('gcpFrom').textContent = v('gcBuyerName') || 'You';
+}
+document.getElementById('gcAmounts').addEventListener('click', e => {
+    const btn = e.target.closest('.gift-amt');
+    if (!btn) return;
+    giftChoice = btn.dataset.amt;
+    document.querySelectorAll('.gift-amt').forEach(b => b.classList.toggle('selected', b === btn));
+    const custom = document.getElementById('gcCustom');
+    custom.classList.toggle('show', giftChoice === 'other');
+    if (giftChoice === 'other') custom.focus();
+    updateGiftPreview();
+});
+['gcCustom', 'gcToName', 'gcBuyerName'].forEach(id => document.getElementById(id).addEventListener('input', updateGiftPreview));
+
+async function submitGift() {
+    const v = id => document.getElementById(id).value.trim();
+    const amount = giftAmount();
+    const buyerName = v('gcBuyerName'), buyerEmail = v('gcBuyerEmail'), buyerPhone = v('gcBuyerPhone');
+    const toName = v('gcToName'), toEmail = v('gcToEmail'), message = v('gcMessage');
+    const emailOk = s => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s);
+    if (!(amount >= GIFT_MIN && amount <= GIFT_MAX) || amount % 1) return alert(`Please choose an amount from $${GIFT_MIN} to $${GIFT_MAX} (whole dollars).`);
+    if (!buyerName) return alert('Please enter your name.');
+    if (!emailOk(buyerEmail)) return alert('Please enter your email so we can send your receipt.');
+    if (!toName) return alert("Please enter the recipient's name.");
+    if (!emailOk(toEmail)) return alert("Please enter the recipient's email so we can send them the gift card.");
+
+    const amt = '$' + amount.toFixed(2);
+    if (!SALON.scriptUrl) {
+        const body = `Gift card order – ${SALON.name}\n\nAmount: ${amt}\nFrom: ${buyerName} – ${buyerEmail} ${buyerPhone}\n` +
+                     `To: ${toName} – ${toEmail}\nNote for recipient:\n${message || '-'}\n\nI will send an Interac e-Transfer of ${amt} to ${SALON.email}.`;
+        window.location.href = `mailto:${SALON.email}?subject=${encodeURIComponent('Gift card order – ' + amt + ' – ' + buyerName)}&body=${encodeURIComponent(body)}`;
+        return;
+    }
+    const btn = document.getElementById('gcSubmit');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+        const data = await callScript({ action: 'giftcard', amount, buyerName, buyerEmail, buyerPhone,
+            toName, toEmail, message, website: v('gcWebsite') });
+        if (!data.ok) {
+            alert(data.error || 'Sorry, something went wrong. Please call or text us at ' + SALON.phone + '.');
+        } else {
+            document.getElementById('gsOrder').textContent = data.orderId;
+            document.getElementById('gsOrder2').textContent = data.orderId;
+            document.getElementById('gsAmount').textContent = amt;
+            document.getElementById('gsNote').innerHTML =
+                `Please put your order number <strong>${escapeHtml(data.orderId)}</strong> in the e-Transfer message. ` +
+                `As soon as your payment arrives, we'll email the gift card to <strong>${escapeHtml(toName)}</strong> ` +
+                `and send a receipt to <strong>${escapeHtml(buyerEmail)}</strong>. These payment details were also emailed to you.`;
+            document.getElementById('giftForm').style.display = 'none';
+            document.getElementById('giftSuccess').classList.add('show');
+            document.getElementById('giftSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    } catch (err) {
+        alert('Sorry, something went wrong. Please call or text us at ' + SALON.phone + '.');
+    }
+    btn.disabled = false; btn.textContent = 'Continue to Payment';
+}
+function resetGift() {
+    ['gcToName','gcToEmail','gcMessage'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('giftForm').style.display = 'block';
+    document.getElementById('giftSuccess').classList.remove('show');
+    updateGiftPreview();
+}
+function copyText(id, btn) {
+    const text = document.getElementById(id).textContent;
+    const done = () => { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+}
 
 initCal();
 </script>
